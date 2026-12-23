@@ -88,12 +88,22 @@
       {id:'b7',name:'شماس أمين',reason:'للخدمة كشماس',points:5,code:'BADGE-007',image:'assets/badges/deacon-stephen.jpg',claim:'تعيش وتخدم'},
       {id:'b8',name:'تعيشي وتحضري بدري',reason:'للحضور إلى الكنيسة مبكرًا — مخصصة للبنات',points:5,code:'BADGE-008',image:'assets/badges/hello-mary.jpg',claim:'تعيش وتصلي'},
       {id:'b9',name:'الاعتراف',reason:'للشجاعة في الاعتراف بالخطايا',points:15,code:'BADGE-009',image:'assets/badges/confession.jpg',claim:'لاَ تَسْتَحِي أَنْ تَعْتَرِفَ بِخَطَايَاكَ، وَلاَ تُغَالِبْ مَجْرَى النَّهْرِ (سفر يشوع بن سيراخ 4: 31)'},
-      {id:'b10',name:'اسمو ابشويس',reason:'للتسبيح وتمجيد الرب',points:5,code:'BADGE-010',image:'assets/badges/asmou-abshweis.jpeg',claim:'سبحوا الربَّ يا جميع الأمم ولتباركه كافة الشعوب. لأن رحمته قد ثبتت علينا وحق الرب يدوم إلى الأبد هلليلويا.'}
+      {id:'b10',name:'اسمو ابشويس',reason:'للتسبيح وتمجيد الرب',points:5,code:'BADGE-010',image:'assets/badges/asmou-abshweis.jpeg',claim:'سبحوا الربَّ يا جميع الأمم ولتباركه كافة الشعوب. لأن رحمته قد ثبتت علينا وحق الرب يدوم إلى الأبد هلليلويا.'},
+      {id:'b11',name:'اجتماع الأنبا يحنس',reason:'تذكار زيارة المرتل ساتر ميخائيل',points:10,code:'BADGE-011',image:'assets/badges/anba-yohannes-sater-mikhail.jpg',claim:'تذكار زيارة المرتل ساتر ميخائيل — اجتماع الأنبا يحنس القصير'},
+      {id:'b12',name:'خصم رحلة نص السنة (25٪)',reason:'مسابقة الأنبا يحنس',points:0,code:'BADGE-012',image:'assets/badges/anba-yohannes-icon.jpg',claim:'مبروك! حصلت على خصم 25٪ على رحلة نص السنة من مسابقة الأنبا يحنس'},
+      {id:'b13',name:'خصم رحلة نص السنة (10٪)',reason:'مسابقة الأنبا يحنس',points:0,code:'BADGE-013',image:'assets/badges/anba-yohannes-icon.jpg',claim:'مبروك! حصلت على خصم 10٪ على رحلة نص السنة من مسابقة الأنبا يحنس'},
+      {id:'b14',name:'تسبحة الخميس',reason:'حضور تسبحة الخميس',points:10,code:'BADGE-014',image:'assets/badges/tasbeha-icon.jpg',claim:'تعيش وتسبح وتصلي'},
+      {id:'b15',name:'تسبحة السبت',reason:'حضور تسبحة السبت',points:30,code:'BADGE-015',image:'assets/badges/tasbeha-icon.jpg',claim:'تعيش وتسبح وتصلي'}
     ];
     const seed={students:[{id:'s1',name:'يوسف سمير',points:340,badges:3,attendance:'حاضر'},{id:'s2',name:'مريم نبيل',points:285,badges:4,attendance:'حاضر'},{id:'s3',name:'مرقس عادل',points:220,badges:2,attendance:'متأخر قليلًا'},{id:'s4',name:'يوحنا كمال',points:195,badges:2,attendance:'لم يسجل بعد'}],admins:[],badges:catalog};
     let db=JSON.parse(localStorage.getItem(demoKey)||'null')||seed; if(!db.badges?.length){db.badges=catalog} if(!db.badges.some(b=>b.code==='BADGE-009'))db.badges.push(catalog.find(b=>b.code==='BADGE-009')); const helloBadge=db.badges.find(b=>b.code==='BADGE-001'); if(helloBadge){helloBadge.points=1;helloBadge.image='assets/badges/hello-jesus.jpg';helloBadge.claim='الخدمة نورت'} const maryBadge=db.badges.find(b=>b.code==='BADGE-008'); if(maryBadge){maryBadge.name='تعيشي وتحضري بدري';maryBadge.image='assets/badges/hello-mary.jpg';maryBadge.claim='تعيش وتصلي'} const deaconBadge=db.badges.find(b=>b.code==='BADGE-007'); if(deaconBadge){deaconBadge.name='شماس أمين'} localStorage.setItem(demoKey,JSON.stringify(db)); let role=null; let original=[...document.querySelector('main').children].slice(1).map(node=>node.cloneNode(true));
     const main=document.querySelector('main'); const header=document.querySelector('.topbar');
     if(!db.badges.some(b=>b.code==='BADGE-010')){db.badges.push(catalog.find(b=>b.code==='BADGE-010'));localStorage.setItem(demoKey,JSON.stringify(db))}
+    if(!db.badges.some(b=>b.code==='BADGE-011')){db.badges.push(catalog.find(b=>b.code==='BADGE-011'));localStorage.setItem(demoKey,JSON.stringify(db))}
+    if(!db.badges.some(b=>b.code==='BADGE-012')){db.badges.push(catalog.find(b=>b.code==='BADGE-012'));localStorage.setItem(demoKey,JSON.stringify(db))}
+    if(!db.badges.some(b=>b.code==='BADGE-013')){db.badges.push(catalog.find(b=>b.code==='BADGE-013'));localStorage.setItem(demoKey,JSON.stringify(db))}
+    if(!db.badges.some(b=>b.code==='BADGE-014')){db.badges.push(catalog.find(b=>b.code==='BADGE-014'));localStorage.setItem(demoKey,JSON.stringify(db))}
+    if(!db.badges.some(b=>b.code==='BADGE-015')){db.badges.push(catalog.find(b=>b.code==='BADGE-015'));localStorage.setItem(demoKey,JSON.stringify(db))}
     const roleSwitch=document.createElement('div'); roleSwitch.className='role-switch'; roleSwitch.innerHTML='<span>الحساب الحالي</span><button id="logout-btn" style="margin-right:auto;color:#a85a4b">تسجيل الخروج</button>'; header.after(roleSwitch);
     function save(){localStorage.setItem(demoKey,JSON.stringify(db))}
     function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
